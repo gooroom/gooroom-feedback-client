@@ -1,3 +1,19 @@
+/*
+ * Copyright (C) 2021 Gooroom <gooroom@gooroom.kr>
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as
+ * published by the Free Software Foundation; either version 2 of the
+ * License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, see <http://www.gnu.org/licenses/>.
+ */
 
 #ifndef __GOOROOM_FEEDBACK_LIST_ROW_H
 #define __GOOROOM_FEEDBACK_LIST_ROW_H
@@ -29,9 +45,7 @@ struct _GooroomFeedbackListRowClass {
 };
 
 GType      gooroom_feedback_list_row_get_type (void) G_GNUC_CONST;
-
 GtkWidget *gooroom_feedback_list_row_new      (void);
-
 void       gooroom_feedback_list_row_expand   (GooroomFeedbackListRow *row);
 
 

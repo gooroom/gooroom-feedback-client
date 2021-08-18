@@ -1,3 +1,21 @@
+/*
+ * Copyright (C) 2021 Gooroom <gooroom@gooroom.kr>
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as
+ * published by the Free Software Foundation; either version 2 of the
+ * License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, see <http://www.gnu.org/licenses/>.
+ */
+
+
 #ifndef _GOOROOM_FEEDBACK_WRITE_DIALOG_H_
 #define _GOOROOM_FEEDBACK_WRITE_DIALOG_H_
 
@@ -35,18 +53,5 @@ GtkWidget *gooroom_feedback_write_dialog_new      (GtkWindow *parent);
 
 
 G_END_DECLS
-
-//#define GOOROOM_FEEDBACK_DIALOG_TYPE (gooroom_feedback_dialog_get_type ())
-
-//#define GFB_TITLE_LEN 25
-
-//#define GOOROOM_FEEDBACK_DIALOG_UI "/kr/gooroom/gooroom-feedback-client/gooroom-feedback-client-dialog.ui"
-//#define GOOROOM_FEEDBACK_CSS       "/kr/gooroom/gooroom-feedback-client/gooroom-feedback-client.css"
-//#define GOOROOM_FEEDBACK_CONF      "/etc/gooroom/gooroom-feedback-client/gooroom-feedback-client.conf"
-//#define GOOROOM_FEEDBACK_LOG       "/.local/share/gooroom-feedback-client.log"
-
-//G_DECLARE_FINAL_TYPE (GooroomFeedbackDialog, gooroom_feedback_dialog, GOOROOM_FEEDBACK, DIALOG, GtkDialog)
-
-//GooroomFeedbackDialog *gooroom_feedback_dialog_new (void);
 
 #endif

@@ -1,4 +1,19 @@
-
+/*
+ * Copyright (C) 2021 Gooroom <gooroom@gooroom.kr>
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as
+ * published by the Free Software Foundation; either version 2 of the
+ * License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, see <http://www.gnu.org/licenses/>.
+ */
 
 #ifdef HAVE_CONFIG_H
 #include <config.h>
@@ -61,11 +76,11 @@ submit_button_clicked_cb (GtkButton *widget,
   gchar *time_str = NULL;
   gchar *code_name = NULL;
   gchar *description = NULL;
+  gchar *full_description = NULL;
+  gchar *response_msg = NULL;
   const gchar *title = NULL;
   const gchar *category = NULL;
-  const gchar *response_msg = NULL;
   const gchar *server_response = NULL;
-  long response = GFB_RESPONSE_FAILURE;
   GDateTime *dt = NULL;
   GtkTextIter start_iter, end_iter;
 
@@ -88,28 +103,31 @@ submit_button_clicked_cb (GtkButton *widget,
 
   gfb_get_os_info (&release, &code_name);
 
+
   dt = g_date_time_new_now_local ();
   utime = g_date_time_to_unix (dt);
   g_date_time_unref (dt);
 
   if (strlen (title) && strlen (description))
   {
+    long response = GFB_RESPONSE_FAILURE;
+	full_description = g_strdup_printf ("RELEASE = %s\nCODENAME = %s\n\n%s\n", release, code_name, description);
     response = gfb_post_request (priv->server_url,
                                  title,
                                  category,
                                  release,
                                  code_name,
-                                 description);
+                                 full_description);
 
-    if (response == GFB_RESPONSE_SUCCESS)
+    if (GFB_RESPONSE_SUCCESS == response)
     {
-      server_response = _("SUCCESS");
-      response_msg = _("\nThanks for taking the time to give us feedback.\n");
+      server_response = "SUCCESS";
+      response_msg = g_strdup (_("\nThanks for taking the time to give us feedback.\n"));
     }
     else
     {
-      server_response = _("FAILURE");
-      response_msg = _("\nInternal Server Error.\n");
+      server_response = "FAILURE";
+	  response_msg = g_strdup_printf ("%s [%ld]", gfb_status_code_to_string (response), response);
     }
 
     if (!save_feedback_data (utime, title, category, description, server_response)) {
@@ -118,17 +136,20 @@ submit_button_clicked_cb (GtkButton *widget,
     exit = TRUE;
   }
   else
-    response_msg = _("\nPlease provide us more detailed information of your feedback.\n");
+    response_msg = g_strdup (_("\nPlease provide us more detailed information of your feedback.\n"));
 
   g_clear_pointer (&release, g_free);
   g_clear_pointer (&time_str, g_free);
   g_clear_pointer (&code_name, g_free);
   g_clear_pointer (&description, g_free);
+  g_clear_pointer (&full_description, g_free);
 
   show_result_message (GTK_WINDOW (user_data), response_msg);
 
   if (exit)
     gtk_dialog_response (GTK_DIALOG (user_data), GTK_RESPONSE_OK);
+
+  g_clear_pointer (&response_msg, g_free);
 }
 
 static void

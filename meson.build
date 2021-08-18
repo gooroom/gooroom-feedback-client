@@ -1,4 +1,4 @@
-project('gooroom-feedback-client', 'c')
+project('gooroom-feedback-client', 'c', version: '1.0.0')
 
 cc = meson.get_compiler('c')
 

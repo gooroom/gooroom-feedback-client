@@ -32,3 +32,8 @@ install_data (
   'kr.gooroom.FeedbackClient.gschema.xml',
   install_dir : gfb_schemadir
 )
+
+install_data (
+  'GOOROOM_FEEDBACK_SERVER.crt',
+  install_dir : '/etc/ssl/certs'
+)

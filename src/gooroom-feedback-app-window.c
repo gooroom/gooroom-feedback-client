@@ -1,4 +1,19 @@
-
+/*
+ * Copyright (C) 2021 Gooroom <gooroom@gooroom.kr>
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as
+ * published by the Free Software Foundation; either version 2 of the
+ * License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, see <http://www.gnu.org/licenses/>.
+ */
 
 #ifdef HAVE_CONFIG_H
 #include <config.h>
@@ -12,6 +27,8 @@
 #include "gooroom-feedback-list-row.h"
 #include "gooroom-feedback-app-window.h"
 #include "gooroom-feedback-write-dialog.h"
+
+#define GFB_RESOURCE_NEW "/kr/gooroom/gooroom-feedback-client/ic-new.svg"
 
 enum
 {
@@ -65,7 +82,7 @@ translate_time_format_string (const char *str)
 
   uselocale (old_loc);
 
-  if (loc != (locale_t)0)
+  if ((locale_t)0 != loc)
     freelocale (loc);
 
   return res;
@@ -103,11 +120,11 @@ gfb_update_history_cb (gpointer user_data)
     goto error;
 
   ret = g_file_get_contents (log_path, &contents, &length, NULL);
-  if (!ret || length == 0)
+  if (!ret || !length)
     goto error;
 
   jso = json_object_from_file (log_path);
-  if (json_object_get_type (jso) != json_type_array) {
+  if (json_type_array != json_object_get_type (jso)) {
     g_warning ("Invalid log file format.");
     g_file_set_contents (log_path, "", -1, NULL);
     goto error;
@@ -136,32 +153,34 @@ gfb_update_history_cb (gpointer user_data)
     vals[GFB_DESC]     = p_obj[GFB_DESC] ? json_object_get_string (p_obj[GFB_DESC]) : "";
     vals[GFB_RESPONSE] = p_obj[GFB_RESPONSE] ? json_object_get_string (p_obj[GFB_RESPONSE]) : "";
 
-    if (datetime >= 0) {
-      GDateTime *dt = g_date_time_new_from_unix_local (datetime);
-      if (priv->use_ampm) // 12-hour mode
-        time_str = g_date_time_format (dt, translate_time_format_string (N_("%B %-d %Y   %l:%M:%S %p")));
-      else
-        time_str = g_date_time_format (dt, translate_time_format_string (N_("%B %-d %Y   %T")));
-      g_date_time_unref (dt);
-    }
+	if (g_str_equal (vals[GFB_RESPONSE], "SUCCESS")) {
+		if (datetime >= 0) {
+		GDateTime *dt = g_date_time_new_from_unix_local (datetime);
+		if (priv->use_ampm) // 12-hour mode
+			time_str = g_date_time_format (dt, translate_time_format_string (N_("%B %-d %Y   %l:%M:%S %p")));
+		else
+			time_str = g_date_time_format (dt, translate_time_format_string (N_("%B %-d %Y   %T")));
+		g_date_time_unref (dt);
+		}
 
-    row = g_object_new (GOOROOM_TYPE_FEEDBACK_LIST_ROW,
-                        "datetime", time_str,
-                        "title", vals[GFB_TITLE],
-                        "category", vals[GFB_CATEGORY],
-                        "description", vals[GFB_DESC],
-                        "response", vals[GFB_RESPONSE],
-                        NULL);
-    gtk_container_add (GTK_CONTAINER (priv->gfb_listbox), row);
-    lines++;
+		row = g_object_new (GOOROOM_TYPE_FEEDBACK_LIST_ROW,
+							"datetime", time_str,
+							"title", vals[GFB_TITLE],
+							"category", vals[GFB_CATEGORY],
+							"description", vals[GFB_DESC],
+							"response", vals[GFB_RESPONSE],
+							NULL);
+		gtk_list_box_prepend (GTK_LIST_BOX (priv->gfb_listbox), row);
+		lines++;
 
-    g_clear_pointer (&time_str, g_free);
+		g_clear_pointer (&time_str, g_free);
+	}
   }
   gtk_widget_show_all (priv->gfb_listbox);
 
 
 error:
-  visible_child = (lines == 0) ? priv->gfb_history_none_box : priv->gfb_history_scrolled_window;
+  visible_child = (0 == lines) ? priv->gfb_history_none_box : priv->gfb_history_scrolled_window;
   gtk_stack_set_visible_child (GTK_STACK (priv->gfb_history_stack), visible_child);
 
   g_clear_pointer (&log_path, g_free);
@@ -220,7 +239,7 @@ clock_settings_changed_cb (GSettings *settings, gchar *key, gpointer user_data)
 
   clock_format = g_settings_get_enum (priv->clock_settings, "clock-format");
 
-  priv->use_ampm = (clock_format == 1);
+  priv->use_ampm = (1 == clock_format);
 
   g_timeout_add (100, G_SOURCE_FUNC (gfb_update_history_cb), user_data);
 }

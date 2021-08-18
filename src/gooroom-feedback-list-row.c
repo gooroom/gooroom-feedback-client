@@ -1,3 +1,20 @@
+/*
+ * Copyright (C) 2021 Gooroom <gooroom@gooroom.kr>
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as
+ * published by the Free Software Foundation; either version 2 of the
+ * License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, see <http://www.gnu.org/licenses/>.
+ */
+
 
 #ifdef HAVE_CONFIG_H
 #include <config.h>
@@ -57,7 +74,7 @@ update_row (GooroomFeedbackListRow *row)
   title = (priv->title) ? priv->title : _("No Title");
   datetime = (priv->datetime) ? priv->datetime : _("Unknown");
   description = (priv->description) ? priv->description : _("No Description");
-  response = (priv->response) ? priv->response : _("FAILURE");
+  response = (priv->response) ? priv->response : "FAILURE";
 
   if (priv->category) {
     if (g_str_equal (priv->category, "problem")) {
@@ -69,7 +86,6 @@ update_row (GooroomFeedbackListRow *row)
                                     "gooroom-feedback-client-suggestion-symbolic",
                                     GTK_ICON_SIZE_DIALOG);
     }
-  } else {
   }
 
   gtk_label_set_text (GTK_LABEL (priv->title_label), title);
@@ -80,7 +96,7 @@ update_row (GooroomFeedbackListRow *row)
   gtk_style_context_remove_class (context, "success");
   gtk_style_context_remove_class (context, "failure");
 
-  if (g_str_equal (response, _("SUCCESS"))) {
+  if (g_str_equal (response, "SUCCESS")) {
     gtk_style_context_add_class (context, "success");
     gtk_label_set_text (GTK_LABEL (priv->submit_status_label), _("Submit Success"));
   } else {

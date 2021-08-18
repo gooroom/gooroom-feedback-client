@@ -1,12 +1,11 @@
-# GOOROOM FEEDBACK CLIENT.
-# Copyright (C) 2021 Gooroom
-# Copyright (C) 2021 Gooroom
-# Gooroom <gooroom@gooroom.kr>, 2021.
+# Korean translation for gooroom-feedback-client package.
+# Copyright (C) 2021 THE gooroom-feedback-client'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the gooroom-feedback-client package.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: gooroom-feedback-client 0.0.1\n"
+"Project-Id-Version: gooroom-feedback-client 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-08-18 15:58+0900\n"
 "PO-Revision-Date: 2021-07-30 17:57+0900\n"
@@ -16,6 +15,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 
 #. 12-hour mode
 #: src/gooroom-feedback-app-window.c:142
@@ -82,15 +82,35 @@ msgstr ""
 "\n"
 "조금 더 자세한 정보를 제공해주세요.\n"
 
+#: src/gooroom-feedback-utils.c:151
+msgid ""
+"Internal Server Error.\n"
+"Please check the network configuration."
+msgstr ""
+"내부 서버 오류입니다.\n"
+"네트워크 설정을 확인해주세요."
+
+#: src/gooroom-feedback-utils.c:154
+msgid ""
+"External Server Error.\n"
+"Please check the server configuration."
+msgstr ""
+"외부 서버 오류입니다.\n"
+"서버 설정을 확인해주세요."
+
 #: resources/gooroom-feedback-app-window.ui:32
 msgid "Gooroom Feedback List"
 msgstr "구름 피드백 목록"
 
 #: resources/gooroom-feedback-app-window.ui:114
 msgid ""
-"If you would like to send feedback, please click the 'New' button at the "
-"bottom"
+"Send us your feedback to improve the Gooroom platform.\n"
+"User information will not be collected.\n"
+"Please click the 'New' button to create."
 msgstr ""
+"구름 플랫폼의 개선을 위한 피드백을 전송할 수 있으며,\n"
+"사용자의 개인정보는 수집되지 않습니다.\n"
+"피드백을 보내기 원하시면, 아래의 '신규작성' 버튼을 클릭하세요."
 
 #: resources/gooroom-feedback-app-window.ui:175
 msgid "New"

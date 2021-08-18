@@ -1,3 +1,21 @@
+/*
+ * Copyright (C) 2021 Gooroom <gooroom@gooroom.kr>
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as
+ * published by the Free Software Foundation; either version 2 of the
+ * License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, see <http://www.gnu.org/licenses/>.
+ */
+
+
 #ifndef _GOOROOM_FEEDBACK_APP_WINDOW_H_
 #define _GOOROOM_FEEDBACK_APP_WINDOW_H_
 
@@ -5,13 +23,6 @@
 #include <glib-object.h>
 
 G_BEGIN_DECLS
-
-//#define GOOROOM_FEEDBACK_APP_FEEDBACK_APP_WINDOW_TYPE (gooroom_feedback_app_window_get_type ())
-
-
-//G_DECLARE_FINAL_TYPE (GooroomFeedbackAppWindow, gooroom_feedback_app_window, GOOROOM_FEEDBACK, APP_FEEDBACK_APP_WINDOW, GtkApplicationWindow)
-
-//GooroomFeedbackAppWindow *gooroom_feedback_app_window_new (GtkApplication *app);
 
 #define GOOROOM_TYPE_FEEDBACK_APP_WINDOW            (gooroom_feedback_app_window_get_type ())
 #define GOOROOM_FEEDBACK_APP_WINDOW(obj)            (G_TYPE_CHECK_INSTANCE_CAST ((obj), GOOROOM_TYPE_FEEDBACK_APP_WINDOW, GooroomFeedbackAppWindow))
