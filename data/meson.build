@@ -10,7 +10,6 @@
 desktop = 'gooroom-feedback-client.desktop'
 
 i18n.merge_file(
-       desktop,
          type : 'desktop',
         input : 'gooroom-feedback-client.desktop.in',
        output : desktop,
