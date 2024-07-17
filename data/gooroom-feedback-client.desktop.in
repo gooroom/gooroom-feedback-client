@@ -1,6 +1,7 @@
 [Desktop Entry]
 Name=Gooroom Feedback Client
 Exec=gooroom-feedback-client
+Comment=Suggest improvements to Gooroom
 Terminal=false
 Type=Application
 Icon=gooroom-feedback-client
